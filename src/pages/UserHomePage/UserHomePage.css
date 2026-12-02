@@ -1,25 +1,24 @@
-.desktop-app-layout {
+.user-layout {
   display: flex;
   min-height: 100vh;
   background-color: #f8fafc;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: #0f172a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* Sidebar stânga */
-.desktop-sidebar {
-  width: 250px;
+/* Sidebar */
+.user-sidebar {
+  width: 270px;
   background-color: #ffffff;
   border-right: 1px solid #e2e8f0;
+  padding: 24px 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 24px 16px;
-  position: fixed;
+  position: sticky;
   top: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 30;
+  height: 100vh;
+  box-sizing: border-box;
 }
 
 .sidebar-brand {
@@ -32,10 +31,10 @@
 }
 
 .sidebar-logo-box {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background-color: #1e3a8a;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -45,16 +44,15 @@
 
 .sidebar-brand-title {
   margin: 0;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 800;
-  color: #1e3a8a;
+  color: #0f172a;
   letter-spacing: 0.3px;
-  line-height: 1.2;
 }
 
 .sidebar-brand-sub {
   margin: 2px 0 0 0;
-  font-size: 11px;
+  font-size: 12px;
   color: #64748b;
 }
 
@@ -70,8 +68,8 @@
   gap: 12px;
   width: 100%;
   padding: 12px 14px;
-  border-radius: 12px;
   border: none;
+  border-radius: 10px;
   background: transparent;
   color: #475569;
   font-size: 14px;
@@ -88,7 +86,57 @@
 
 .sidebar-nav-btn.active {
   background-color: #eff6ff;
-  color: #1e3a8a;
+  color: #1d4ed8;
+}
+
+.nav-badge {
+  margin-left: auto;
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+}
+
+.avatar-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  color: #1e40af;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-mini-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.user-mini-role {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
 }
 
 .sidebar-logout-btn {
@@ -96,30 +144,29 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: 10px 14px;
   border: 1px solid #fee2e2;
-  background-color: #fff5f5;
+  border-radius: 10px;
+  background-color: #fef2f2;
   color: #dc2626;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background 0.2s;
 }
 
 .sidebar-logout-btn:hover {
   background-color: #fee2e2;
 }
 
-/* Zona principală de conținut pe tot restul ecranului */
-.desktop-main-content {
+/* Main Content */
+.user-main-content {
   flex: 1;
-  margin-left: 250px;
-  padding: 36px 48px;
-  max-width: 1300px;
+  padding: 32px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-/* Header Home Page */
 .home-header {
   display: flex;
   justify-content: space-between;
@@ -128,56 +175,56 @@
 }
 
 .home-date {
-  font-size: 14px;
-  color: #64748b;
   margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
   text-transform: capitalize;
 }
 
 .home-greeting {
-  font-size: 30px;
-  font-weight: 700;
   margin: 0;
+  font-size: 28px;
+  font-weight: 800;
   color: #0f172a;
 }
 
 .home-weather {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  padding: 10px 18px;
-  border-radius: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  text-align: right;
 }
 
 .weather-temp {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: 700;
+  justify-content: flex-end;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 800;
   color: #0f172a;
 }
 
 .weather-label {
-  font-size: 13px;
+  font-size: 12px;
   color: #64748b;
 }
 
-/* Card Următoarea rezervare (orizontal, lat ca în machetă) */
+/* Next Booking Card */
 .next-booking-card {
-  background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
   border-radius: 20px;
-  padding: 24px 28px;
+  padding: 26px 30px;
   color: #ffffff;
-  margin-bottom: 36px;
-  box-shadow: 0 10px 25px rgba(30, 58, 138, 0.18);
-  cursor: pointer;
-  transition: transform 0.2s ease;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.3);
+  transition: transform 0.2s ease;
+  margin-bottom: 36px;
 }
 
 .next-booking-card:hover {
@@ -191,56 +238,50 @@
 }
 
 .next-booking-icon-box {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   border-radius: 16px;
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .next-booking-eyebrow {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
   color: #bfdbfe;
-  margin: 0 0 4px 0;
-  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
 }
 
 .next-booking-title {
+  margin: 0 0 6px 0;
   font-size: 22px;
-  font-weight: 700;
-  margin: 0 0 4px 0;
+  font-weight: 800;
 }
 
 .next-booking-meta {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   font-size: 14px;
-  color: #dbeafe;
+  color: #e0e7ff;
   margin: 0;
-}
-
-.next-booking-location {
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .next-booking-arrow-btn {
   width: 42px;
   height: 42px;
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Secțiunea Alege-ți mișcarea - 4 carduri pe un rând */
+/* Facilities Grid */
 .facilities-header {
   display: flex;
   justify-content: space-between;
@@ -249,34 +290,35 @@
 }
 
 .facilities-title {
-  font-size: 20px;
-  font-weight: 700;
   margin: 0;
-  color: #0f172a;
+  font-size: 19px;
+  font-weight: 700;
 }
 
-.facilities-count {
-  font-size: 14px;
+.link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
   font-weight: 600;
-  color: #1e3a8a;
+  font-size: 14px;
   cursor: pointer;
 }
 
 .facilities-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 20px;
 }
 
 .facility-card {
   background-color: #ffffff;
-  border-radius: 20px;
-  padding: 22px;
   border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 200px;
+  min-height: 180px;
   transition: all 0.2s ease;
 }
 
@@ -285,105 +327,89 @@
 }
 
 .facility-card.available:hover {
-  border-color: #1e3a8a;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  border-color: #93c5fd;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.08);
   transform: translateY(-2px);
 }
 
 .facility-card.maintenance {
+  opacity: 0.75;
   background-color: #f8fafc;
-  opacity: 0.78;
 }
 
 .facility-card-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .facility-icon-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
   background-color: #eff6ff;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.facility-card.maintenance .facility-icon-circle {
-  background-color: #e2e8f0;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-}
-
-.status-dot.green {
-  background-color: #16a34a;
-}
-
-.status-dot.orange {
-  background-color: #ea580c;
-}
-
-.facility-name {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 6px 0;
-  color: #0f172a;
-}
-
 .status-badge {
-  display: inline-block;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   padding: 4px 10px;
-  border-radius: 12px;
+  border-radius: 999px;
 }
 
 .status-badge.open {
   background-color: #dcfce7;
-  color: #16a34a;
+  color: #15803d;
 }
 
 .status-badge.maint {
   background-color: #ffedd5;
-  color: #ea580c;
+  color: #c2410c;
+}
+
+.facility-name {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.facility-location {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
 }
 
 .facility-action {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 600;
-  color: #1e3a8a;
-  margin-top: 20px;
-  padding-top: 14px;
+  margin-top: 18px;
+  padding-top: 12px;
   border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e3a8a;
 }
 
 .facility-action.disabled {
   color: #94a3b8;
   font-weight: 500;
-  font-size: 13px;
 }
 
-/* Pagina de profil desktop */
-.profile-card-desktop {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 32px;
-  max-width: 520px;
-}
-
-@media (max-width: 1024px) {
-  .facilities-grid {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 850px) {
+  .user-layout {
+    flex-direction: column;
+  }
+  .user-sidebar {
+    width: 100%;
+    height: auto;
+    position: static;
+  }
+  .user-main-content {
+    padding: 20px;
   }
 }

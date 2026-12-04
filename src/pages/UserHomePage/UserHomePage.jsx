@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import './UserHomePage.css';
 import UserBookingPage from '../UserBookingPage/UserBookingPage';
-import UserProfilePage from '../UserProfilePage/UserProfilePage';
+import UserProfilePage from './UserProfilePage';
 
 export const FACILITIES = [
   { id: 1, nume: 'Bazin', status: 'Deschis', locatie: 'Complex sportiv • Corp A', capacitate: '20 persoane / oră' },
